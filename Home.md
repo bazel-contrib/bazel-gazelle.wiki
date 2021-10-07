@@ -1,1 +1,1 @@
-Welcome to the bazel-gazelle wiki!
+* [Release process](/bazelbuild/bazel-gazelle/wiki/Release-process)
