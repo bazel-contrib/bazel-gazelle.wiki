@@ -31,4 +31,10 @@ The process for creating a Gazelle minor release is unfortunately much more manu
   * `bazel build //language/proto:known_proto_imports && cp -f bazel-bin/language/proto/known_proto_imports.go language/proto/known_proto_imports.go`
   * `bazel build //language/proto:known_go_imports && cp -f bazel-bin/language/proto/known_go_imports.go language/proto/known_go_imports.go`
 * Send PRs for all the above, make sure everything is passing, merge to master.
-* TODO: release tagging
+
+Gazelle maintainers only:
+* Pull latest master locally
+* Run `git archive --output=bazel-gazelle-<version>.tar.gz HEAD` to create a release archive.
+* Create a new release from https://github.com/bazelbuild/bazel-gazelle/releases/new
+* Populate release title and notes, upload the release archive and publish it.
+* Update the README to update the code snippet using the newly created release
