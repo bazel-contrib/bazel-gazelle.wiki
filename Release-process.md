@@ -37,4 +37,5 @@ Gazelle maintainers only:
 * Run `git archive --output=bazel-gazelle-<version>.tar.gz HEAD` to create a release archive.
 * Create a new release from https://github.com/bazelbuild/bazel-gazelle/releases/new
 * Populate release title and notes, upload the release archive and publish it.
+* Create a mirror request to mirror the new release archive to Bazel mirror at https://github.com/bazelbuild/bazel/issues/new/choose
 * Update the README to update the code snippet using the newly created release
