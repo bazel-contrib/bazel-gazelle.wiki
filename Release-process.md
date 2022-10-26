@@ -4,6 +4,7 @@ The process for creating a Gazelle minor release is unfortunately much more manu
 
 * Update the rules_go version to the latest available. This may also be done after any rules_go release. Gazelle serves as a good chunk of code to test.
   * Update `io_bazel_rules_go` repository in `WORKSPACE`.
+  * Update `rules_go` version in `MODULE.bazel`.
   * Update boilerplate in README.rst.
   * Update compatibility table in README.rst if there are changes.
   * Update minimum version in language/go/config.go if Gazelle will generate targets that require a new feature. This is a soft requirement; Gazelle may still work with older versions.
@@ -30,6 +31,7 @@ The process for creating a Gazelle minor release is unfortunately much more manu
   * `bazel build //language/proto:known_imports && cp -f bazel-bin/language/proto/known_imports.go language/proto/known_imports.go`
   * `bazel build //language/proto:known_proto_imports && cp -f bazel-bin/language/proto/known_proto_imports.go language/proto/known_proto_imports.go`
   * `bazel build //language/proto:known_go_imports && cp -f bazel-bin/language/proto/known_go_imports.go language/proto/known_go_imports.go`
+* Increase the version in `MODULE.bazel`.
 * Send PRs for all the above, make sure everything is passing, merge to master.
 
 Gazelle maintainers only:
