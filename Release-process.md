@@ -25,7 +25,7 @@ bazel run //tools/releaser -- -go_version 1.19
 ```
 The releaser does the following:
   * `go get -t -u ./...`
-  * Run `go mod tidy`. If `-go_version` is passed into the release, it would also update `go.mod` with, for example, `go mod tidy -go=1.19 -compat=1.18` (choosing the latest and previous minor versions).
+  * Run `go mod tidy`. If `-go_version` is passed into the releaser, it would also update `go.mod` with, for example, `go mod tidy -go=1.19 -compat=1.18` (choosing the latest and previous minor versions).
   * `go mod vendor`
   * `find vendor -name BUILD.bazel -delete` (some dependencies have build files checked in, which breaks some things)
   * Import into `WORKSPACE` and `deps.bzl`. Ironically Gazelle is not good at this because of the `_maybe` wrapping.
