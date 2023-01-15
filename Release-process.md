@@ -13,7 +13,6 @@ Update the rules_go version to the latest available. This may also be done after
 Most official Go projects support the last two minor releases. The highest minor version of Gazelle can use the highest minor version of Go though, as long as a previous branch is still supported though.
   * Use the latest version in `WORKSPACE`. This is just the version used for testing; it doesn't force users onto this version.
   * Use the latest version in README.rst boilerplate.
-  * Update `go.mod` with `go mod tidy -go=1.17 -compat=1.16` (choosing the latest and previous minor versions).
   * Be careful about using new language and standard library features. This is the only thing that really forces an update for users.
 
 ### 3. Run the releaser tool
@@ -26,7 +25,7 @@ bazel run //tools/releaser -- -go_version 1.19
 ```
 The releaser does the following:
   * `go get -t -u ./...`
-  * `go mod tidy -compat=1.16` (replace 1.16 with the minimum version that Gazelle developers might use).
+  * Run `go mod tidy`. If `-go_version` is passed into the release, it would also update `go.mod` with, for example, `go mod tidy -go=1.19 -compat=1.18` (choosing the latest and previous minor versions).
   * `go mod vendor`
   * `find vendor -name BUILD.bazel -delete` (some dependencies have build files checked in, which breaks some things)
   * Import into `WORKSPACE` and `deps.bzl`. Ironically Gazelle is not good at this because of the `_maybe` wrapping.
