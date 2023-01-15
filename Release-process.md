@@ -24,7 +24,7 @@ If you updated a minor version of Go, you need to also pass the new minor versio
 ```
 bazel run //tools/releaser -- -go_version 1.19
 ```
-The releaser does the following
+The releaser does the following:
   * `go get -t -u ./...`
   * `go mod tidy -compat=1.16` (replace 1.16 with the minimum version that Gazelle developers might use).
   * `go mod vendor`
