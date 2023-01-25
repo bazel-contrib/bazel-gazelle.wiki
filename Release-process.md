@@ -15,7 +15,12 @@ Most official Go projects support the last two minor releases. The highest minor
   * Use the latest version in README.rst boilerplate.
   * Be careful about using new language and standard library features. This is the only thing that really forces an update for users.
 
-### 3. Run the releaser tool
+### 3. Update proto.csv
+```
+go run language/proto/gen/update_proto_csv.go -proto_csv language/proto/proto.csv -go_googleapis  $(bazel info output_base)/external/go_googleapis
+```
+
+### 4. Run the releaser tool
 ```
 bazel run //tools/releaser
 ```
