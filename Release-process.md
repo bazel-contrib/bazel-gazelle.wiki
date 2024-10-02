@@ -41,8 +41,7 @@ The releaser does the following:
   * `bazel build //language/proto:known_proto_imports && cp -f bazel-bin/language/proto/known_proto_imports.go language/proto/known_proto_imports.go`
   * `bazel build //language/proto:known_go_imports && cp -f bazel-bin/language/proto/known_go_imports.go language/proto/known_go_imports.go`
   * Update the standard package list by running `bazel build //language/go:std_package_list`, then copying the output file into language/go. This is only used when Gazelle is built with the go command. When Gazelle is built with Bazel, this gets generated automatically.
-### 4. Increase the version in `MODULE.bazel`.
-### 5. Send PRs for all the above
+### 4. Send PRs for all the above
 Make sure everything is passing, notify one of maintainers to review.
 
 Gazelle maintainers only:
